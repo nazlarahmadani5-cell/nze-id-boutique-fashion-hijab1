@@ -1,0 +1,6 @@
+{
+  "name": "NZE ID — Boutique Fashion & Hijab",
+  "description": "Modern women's fashion and hijab boutique e-commerce platform for NZE ID with spatial delivery zones, COD spots, and admin management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
