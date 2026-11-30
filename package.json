@@ -4,10 +4,10 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "tsx server.ts",
-    "build": "vite build",
-    "start": "tsx server.ts",
-    "preview": "vite preview",
+    "dev": "tsx backend/server.ts",
+    "build": "vite build frontend --config frontend/vite.config.ts",
+    "start": "tsx backend/server.ts",
+    "preview": "vite preview frontend --config frontend/vite.config.ts",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit"
   },

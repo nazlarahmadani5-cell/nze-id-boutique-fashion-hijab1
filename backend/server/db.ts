@@ -7,7 +7,7 @@ import {
   NZE_STORE_LOCATION,
   calculateDistanceShipping,
   detectZoneForPoint,
-} from '../src/lib/geo.ts';
+} from '../../shared/geo.ts';
 import type {
   AdminAnalytics,
   AuthUser,
@@ -28,7 +28,7 @@ import type {
   SpotStatus,
   UserRole,
   Voucher,
-} from '../src/types.ts';
+} from '../../shared/types.ts';
 
 export interface CreateOrderInput {
   customer_id: number;

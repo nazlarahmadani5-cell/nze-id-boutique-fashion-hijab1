@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useApp } from '../context/AppContext.tsx';
 
 export function Navbar() {
-  const { user, totalCartItems, setCartOpen, openAuthModal, logout } = useApp();
+  const { user, totalCartItems, setCartOpen, logout } = useApp();
   const location = useLocation();
   const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -24,6 +24,12 @@ export function Navbar() {
   };
 
   const firstName = user?.full_name.split(' ')[0] ?? '';
+
+  const handleLogout = () => {
+    logout();
+    setMobileMenuOpen(false);
+    navigate('/auth', { replace: true });
+  };
 
   return (
     <header className="sticky top-0 z-40 bg-[#FAF8F5]/95 backdrop-blur-sm border-b border-[#E7E5E4]">
@@ -82,14 +88,14 @@ export function Navbar() {
             <div className="hidden sm:flex items-center gap-2">
               <button
                 type="button"
-                onClick={() => openAuthModal(undefined, 'login')}
+                onClick={() => navigate('/auth')}
                 className="px-4 py-2 rounded-lg border border-[#E7E5E4] bg-white hover:border-[#1C1917] text-xs font-semibold text-[#1C1917] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 Masuk
               </button>
               <button
                 type="button"
-                onClick={() => openAuthModal(undefined, 'register')}
+                onClick={() => navigate('/auth')}
                 className="px-4 py-2 rounded-lg bg-[#C26D53] hover:bg-[#A85840] text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 Daftar Akun
@@ -122,12 +128,7 @@ export function Navbar() {
               )}
               <button
                 type="button"
-                onClick={() => {
-                  logout();
-                  if (location.pathname === '/admin' || location.pathname === '/profile') {
-                    navigate('/');
-                  }
-                }}
+                onClick={handleLogout}
                 className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#E7E5E4] bg-white hover:border-[#E11D48] text-xs font-medium text-[#57534E] hover:text-[#E11D48] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <LogOut className="w-3.5 h-3.5" />
@@ -195,7 +196,7 @@ export function Navbar() {
                 type="button"
                 onClick={() => {
                   setMobileMenuOpen(false);
-                  openAuthModal(undefined, 'login');
+                  navigate('/auth');
                 }}
                 className="py-2.5 rounded-lg border border-[#E7E5E4] bg-white text-xs font-semibold text-[#1C1917]"
               >
@@ -205,7 +206,7 @@ export function Navbar() {
                 type="button"
                 onClick={() => {
                   setMobileMenuOpen(false);
-                  openAuthModal(undefined, 'register');
+                  navigate('/auth');
                 }}
                 className="py-2.5 rounded-lg bg-[#C26D53] text-white text-xs font-semibold"
               >
@@ -241,13 +242,7 @@ export function Navbar() {
                 )}
                 <button
                   type="button"
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    logout();
-                    if (location.pathname === '/admin' || location.pathname === '/profile') {
-                      navigate('/');
-                    }
-                  }}
+                  onClick={handleLogout}
                   className="py-2.5 rounded-lg border border-[#E11D48]/30 text-xs font-semibold text-[#E11D48]"
                 >
                   Keluar

@@ -13,7 +13,7 @@ import type {
   PaymentStatus,
   ProductCategory,
   SpotStatus,
-} from '../src/types.ts';
+} from '../../shared/types.ts';
 
 const VALID_CATEGORIES: ProductCategory[] = ['HIJAB', 'BAJU', 'CELANA', 'ROK', 'OUTER', 'OTHER'];
 const VALID_DELIVERY_TYPES: DeliveryType[] = ['ONLINE_DELIVERY', 'COD', 'PICKUP_STORE'];

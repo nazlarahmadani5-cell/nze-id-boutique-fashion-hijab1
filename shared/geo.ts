@@ -1,4 +1,4 @@
-import type { MarketZone } from '../types.ts';
+import type { MarketZone } from './types.ts';
 
 export const NZE_STORE_LOCATION = {
   name: 'Butik NZE ID — Jln. Kampung Melayu',

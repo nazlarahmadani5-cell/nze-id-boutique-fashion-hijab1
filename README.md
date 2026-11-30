@@ -2,6 +2,15 @@
 
 Aplikasi e-commerce menggunakan React, TypeScript, Vite, Tailwind CSS, Express, dan MySQL.
 
+## Struktur proyek
+
+- `frontend/` berisi aplikasi React, halaman, komponen, aset, dan konfigurasi Vite.
+- `backend/` berisi entry point Express (`backend/server.ts`) dan API/repository MySQL (`backend/server/`).
+- `shared/` berisi tipe TypeScript dan perhitungan geospasial yang digunakan frontend maupun backend.
+- `public/`, konfigurasi database, dan berkas package tetap dikelola dari root repository.
+
+Jalankan semua perintah npm dari root repository agar konfigurasi `.env` dan database tetap ditemukan.
+
 ## Menyiapkan database Laragon
 
 1. Jalankan MySQL melalui Laragon.

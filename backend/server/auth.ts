@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import { compareSync } from 'bcryptjs';
 import type { NextFunction, Request, Response } from 'express';
-import type { UserRole } from '../src/types.ts';
+import type { UserRole } from '../../shared/types.ts';
 
 const AUTH_SECRET = (() => {
   const secret = process.env.AUTH_SECRET;

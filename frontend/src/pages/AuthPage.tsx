@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { apiRequest } from '../lib/api.ts';
 import { useApp } from '../context/AppContext.tsx';
@@ -16,19 +16,13 @@ export function AuthPage() {
 
   const { setSession, notify } = useApp();
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
 
   const redirectAfterAuth = (user: AuthUser) => {
-    const requested = searchParams.get('redirect');
     if (user.role === 'ADMIN') {
       navigate('/admin');
       return;
     }
-    if (requested) {
-      navigate(requested);
-      return;
-    }
-    navigate('/');
+    navigate(user.role === 'CUSTOMER' ? '/' : '/auth');
   };
 
   const handleSubmit = async (e: FormEvent) => {
